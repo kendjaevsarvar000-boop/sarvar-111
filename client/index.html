@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>111</title>
+    <style>
+        body {
+            background-color: #1d1d1d;
+            color: #e0e0e0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 15px;
+            margin: 0;
+            user-select: none;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .title { font-weight: bold; font-size: 16px; letter-spacing: 1px; color: #fff; }
+        .lang-btn {
+            background: #2c2c2c; border: 1px solid #444; color: #fff;
+            padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px;
+        }
+        .section { background: #262626; padding: 12px; border-radius: 6px; margin-bottom: 12px; }
+        .section-title { font-size: 12px; color: #aaa; margin-bottom: 8px; }
+        button.action-btn {
+            width: 100%; padding: 10px; background: #0066cc; color: white;
+            border: none; border-radius: 4px; font-weight: bold; cursor: pointer;
+            margin-bottom: 6px; transition: 0.2s;
+        }
+        button.action-btn:hover { background: #0052a3; }
+        button.secondary-btn { background: #383838; }
+        button.secondary-btn:hover { background: #484848; }
+        .footer { font-size: 11px; color: #777; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <span class="title">111</span>
+        <button class="lang-btn" onclick="toggleLang()" id="langBtn">RU / EN</button>
+    </div>
+
+    <div class="section">
+        <div class="section-title" id="sec1Title">Синхронизация в секвенции</div>
+        <button class="action-btn" id="btnSyncAll" onclick="runSync('all')">Синхронизировать весь таймлайн</button>
+        <button class="action-btn secondary-btn" id="btnSyncSel" onclick="runSync('selected')">Синхронизировать выделенное</button>
+    </div>
+
+    <div class="section">
+        <div class="section-title" id="sec2Title">Синхронизация в папках</div>
+        <button class="action-btn" id="btnSyncBins" onclick="runSync('bins')">Собрать и синхронизировать</button>
+    </div>
+
+    <div class="footer">
+        111 v1.0.0
+    </div>
+
+    <script src="CSInterface.js"></script>
+    <script>
+        const csInterface = new CSInterface();
+        let currentLang = 'ru';
+
+        const texts = {
+            ru: {
+                sec1Title: "Синхронизация в секвенции",
+                btnSyncAll: "Синхронизировать весь таймлайн",
+                btnSyncSel: "Синхронизировать выделенное",
+                sec2Title: "Синхронизация в папках",
+                btnSyncBins: "Собрать и синхронизировать"
+            },
+            en: {
+                sec1Title: "Sync clips in sequence",
+                btnSyncAll: "Sync entire timeline",
+                btnSyncSel: "Sync selected clips",
+                sec2Title: "Sync clips in bins",
+                btnSyncBins: "Assemble & Sync"
+            }
+        };
+
+        function toggleLang() {
+            currentLang = currentLang === 'ru' ? 'en' : 'ru';
+            const t = texts[currentLang];
+            document.getElementById('sec1Title').innerText = t.sec1Title;
+            document.getElementById('btnSyncAll').innerText = t.btnSyncAll;
+            document.getElementById('btnSyncSel').innerText = t.btnSyncSel;
+            document.getElementById('sec2Title').innerText = t.sec2Title;
+            document.getElementById('btnSyncBins').innerText = t.btnSyncBins;
+        }
+
+        (function () {
+            window.runSync = function(mode) {
+                csInterface.evalScript(`startSarvarSync("${mode}")`, function(result) {
+                    alert(result);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
